@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aksumite Tour Guide | Ancient History & Tigray Expeditions with Rahwa</title>
+  <!-- Font Awesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-gold: #D4AF37;
+      --primary-gold-hover: #F59E0B;
+      --ethio-green: #00A651; /* Ethio Telecom accent highlight vibe */
+      --primary-dark: #0B0F19;
+      --secondary-dark: #151D2A;
+      --card-bg: #1E293B;
+      --accent-gold: #F59E0B;
+      --text-light: #F8FAFC;
+      --text-muted: #94A3B8;
+      --sidebar-width: 290px;
+      --transition-speed: 0.3s;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--primary-dark);
+      color: var(--text-light);
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* --- HAMBURGER TOGGLE BUTTON --- */
+    .hamburger-btn {
+      display: none;
+      position: fixed;
+      top: 1.2rem;
+      right: 1.2rem;
+      z-index: 1100;
+      background: var(--primary-gold);
+      color: var(--primary-dark);
+      border: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+      transition: all var(--transition-speed);
+    }
+
+    .hamburger-btn:hover {
+      transform: scale(1.05);
+      background: var(--primary-gold-hover);
+    }
+
+    /* --- ETHIO TELECOM STYLE SIDEBAR HEADER --- */
+    .sidebar {
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--secondary-dark);
+      position: fixed;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem 1.25rem;
+      z-index: 1000;
+      border-right: 2px solid rgba(212, 175, 55, 0.2);
+      transition: transform var(--transition-speed) ease-in-out;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--primary-gold);
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand-logo i {
+      font-size: 2.2rem;
+      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.4));
+    }
+
+    .brand-logo h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+      line-height: 1.2;
+    }
+
+    /* Lead Guide Profile Card */
+    .guide-badge {
+      background: rgba(11, 15, 25, 0.8);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 0.85rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      transition: all var(--transition-speed);
+    }
+
+    .guide-badge:hover {
+      border-color: var(--primary-gold);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+    }
+
+    .guide-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-gold), var(--ethio-green));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .guide-info h4 {
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    .guide-info p {
+      font-size: 0.75rem;
+      color: var(--primary-gold);
+    }
+
+    /* Custom Modern Language Dropdown */
+    .lang-dropdown-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    .lang-dropdown-btn {
+      width: 100%;
+      background: rgba(11, 15, 25, 0.9);
+      color: var(--text-light);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-speed);
+    }
+
+    .lang-dropdown-btn:hover {
+      border-color: var(--primary-gold);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .lang-dropdown-menu {
+      position: absolute;
+      top: 110%;
+      left: 0;
+      width: 100%;
+      background: var(--secondary-dark);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 10px;
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      z-index: 1050;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    .lang-dropdown-menu.show {
+      display: flex;
+    }
+
+    .lang-option {
+      padding: 0.75rem 1rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      transition: all var(--transition-speed);
+    }
+
+    .lang-option:hover, .lang-option.active {
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--primary-gold);
+      font-weight: 700;
+      padding-left: 1.25rem;
+    }
+
+    /* Ethio Telecom-Style Navigation Items & Hovers */
+    .nav-menu {
+      list-style: none;
+      margin: 1.25rem 0;
+    }
+
+    .nav-item {
+      margin-bottom: 0.4rem;
+    }
+
+    .nav-link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      transition: all var(--transition-speed);
+      overflow: hidden;
+    }
+
+    /* Glowing Ethio-style left bar hover effect */
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--primary-gold), var(--ethio-green));
+      opacity: 0;
+      transition: opacity var(--transition-speed);
+    }
+
+    .nav-link i {
+      font-size: 1.1rem;
+      width: 20px;
+      transition: transform var(--transition-speed), color var(--transition-speed);
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: #FFFFFF;
+      background: rgba(212, 175, 55, 0.12);
+      padding-left: 1.25rem;
+    }
+
+    .nav-link:hover::before, .nav-link.active::before {
+      opacity: 1;
+    }
+
+    .nav-link:hover i, .nav-link.active i {
+      color: var(--primary-gold);
+      transform: translateX(3px);
+    }
+
+    /* Social Media Links */
+    .social-links {
+      display: flex;
+      justify-content: space-around;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .social-icon {
+      color: var(--text-muted);
+      font-size: 1.25rem;
+      transition: all var(--transition-speed);
+    }
+
+    .social-icon:hover {
+      color: var(--primary-gold);
+      transform: translateY(-3px);
+    }
+
+    /* --- MAIN CONTENT CONTAINER --- */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      width: calc(100% - var(--sidebar-width));
+      padding: 0;
+      transition: margin-left var(--transition-speed);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 88vh;
+      background: linear-gradient(to right, rgba(11, 15, 25, 0.92), rgba(11, 15, 25, 0.45)), 
+                  url('https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQyhLD_MO8o7zVBLj3z6CLn3bg0CrwZBCt_gLj514Esv53jPh8COaNTxqfqBJLFL-rA5lM4b1D3Ip2ARIY') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 0 4rem;
+    }
+
+    .hero-text {
+      max-width: 700px;
+    }
+
+    .hero-subtitle {
+      color: var(--primary-gold);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: 3.5rem;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      color: #FFFFFF;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: linear-gradient(135deg, var(--primary-gold), #B38F26);
+      color: var(--primary-dark);
+      padding: 0.9rem 2rem;
+      font-weight: 700;
+      border-radius: 30px;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+      transition: all var(--transition-speed);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(212, 175, 55, 0.5);
+      background: linear-gradient(135deg, #F59E0B, var(--primary-gold));
+    }
+
+    /* General Section Styling */
+    section {
+      padding: 5rem 4rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+      text-align: left;
+    }
+
+    .section-tag {
+      color: var(--primary-gold);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      font-size: 0.85rem;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 2.5rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Cards with Ethio Telecom Style Hover Lift */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all var(--transition-speed);
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary-gold);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 15px rgba(212, 175, 55, 0.2);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover .card-img {
+      transform: scale(1.05);
+    }
+
+    .card-body {
+      padding: 1.75rem;
+    }
+
+    .card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+      color: var(--primary-gold);
+    }
+
+    .card-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* --- ABOUT SECTION STYLING --- */
+    .about-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-img-box {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .about-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-experience-badge {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      background: rgba(11, 15, 25, 0.9);
+      border: 1px solid var(--primary-gold);
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .about-experience-badge h3 {
+      font-size: 2rem;
+      color: var(--primary-gold);
+    }
+
+    .about-experience-badge p {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    /* Vision & Objectives */
+    .vision-container {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 20px;
+      padding: 3.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .vision-box h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.8rem;
+      color: var(--primary-gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .vision-box p, .vision-box ul {
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .vision-box ul {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .vision-box ul li {
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .vision-box ul li i {
+      color: var(--primary-gold);
+      margin-top: 4px;
+    }
+
+    /* --- CHATBOT WIDGET --- */
+    .chat-widget-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--primary-gold);
+      color: var(--primary-dark);
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.5);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition-speed);
+    }
+
+    .chat-widget-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .chat-window {
+      position: fixed;
+      bottom: 6rem;
+      right: 2rem;
+      width: 360px;
+      height: 480px;
+      background: var(--secondary-dark);
+      border-radius: 16px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      display: none;
+      flex-direction: column;
+      z-index: 2000;
+      overflow: hidden;
+    }
+
+    .chat-window.open {
+      display: flex;
+    }
+
+    .chat-header {
+      background: var(--primary-dark);
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .chat-title {
+      font-weight: 700;
+      color: var(--primary-gold);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .close-chat {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .message {
+      max-width: 80%;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .message.bot {
+      background: rgba(11, 15, 25, 0.8);
+      color: var(--text-light);
+      align-self: flex-start;
+      border-left: 3px solid var(--primary-gold);
+    }
+
+    .message.user {
+      background: var(--primary-gold);
+      color: var(--primary-dark);
+      font-weight: 600;
+      align-self: flex-end;
+    }
+
+    .chat-input-area {
+      padding: 0.75rem;
+      background: var(--primary-dark);
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .chat-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 0.6rem 1rem;
+      color: var(--text-light);
+      outline: none;
+    }
+
+    .send-btn {
+      background: var(--primary-gold);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: var(--primary-dark);
+      cursor: pointer;
+    }
+
+    /* --- RESPONSIVE HAMBURGER STYLING --- */
+    @media (max-width: 992px) {
+      .hamburger-btn {
+        display: block;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+        width: 280px;
+        box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      .hero {
+        padding: 0 2rem;
+      }
+
+      section {
+        padding: 3.5rem 1.5rem;
+      }
+
+      .about-container, .vision-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HAMBURGER MENU TOGGLE BUTTON -->
+  <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Toggle Menu">
+    <i class="fa-solid fa-bars" id="menuIcon"></i>
+  </button>
+
+  <!-- LEFT SIDEBAR HEADER (ETHIO TELECOM INSPIRED HOVERS & NAVIGATION) -->
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <a href="#home" class="brand-logo">
+        <i class="fa-solid fa-monument"></i>
+        <h2>AKSUMITE<br><span style="color:#fff; font-size:0.8rem; font-family:'Plus Jakarta Sans'">TOUR GUIDE</span></h2>
+      </a>
+
+      <!-- Lead Guide Info Badge -->
+      <div class="guide-badge">
+        <div class="guide-avatar">R</div>
+        <div class="guide-info">
+          <h4>Rahwa</h4>
+          <p data-key="guide_title">Lead Certified Axum Guide</p>
+        </div>
+      </div>
+
+      <!-- Custom Language Dropdown -->
+      <div class="lang-dropdown-wrapper">
+        <button class="lang-dropdown-btn" onclick="toggleLangDropdown()">
+          <span id="currentLangText"><i class="fa-solid fa-globe" style="color:var(--primary-gold); margin-right:8px;"></i> English (US)</span>
+          <i class="fa-solid fa-chevron-down" style="font-size:0.8rem; color:var(--primary-gold);"></i>
+        </button>
+
+        <div class="lang-dropdown-menu" id="langDropdownMenu">
+          <div class="lang-option active" onclick="selectLanguage('en', '<i class=\'fa-solid fa-globe\' style=\'color:var(--primary-gold); margin-right:8px;\'></i> English (US)')">
+            <i class="fa-solid fa-check" style="color:var(--primary-gold);"></i> English (US)
+          </div>
+          <div class="lang-option" onclick="selectLanguage('ti', 'ትግርኛ (Tigrinya)')">
+            <i class="fa-solid fa-layer-group" style="color:var(--primary-gold);"></i> ትግርኛ (Tigrinya)
+          </div>
+          <div class="lang-option" onclick="selectLanguage('am', 'አማርኛ (Amharic)')">
+            <i class="fa-solid fa-landmark" style="color:var(--primary-gold);"></i> አማርኛ (Amharic)
+          </div>
+        </div>
+      </div>
+
+      <!-- Ethio-Telecom Style Sidebar Navigation Menu -->
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="#home" class="nav-link active" onclick="setActiveNav(this)">
+            <i class="fa-solid fa-house"></i>
+            <span data-key="nav_home">Home</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#about" class="nav-link" onclick="setActiveNav(this)">
+            <i class="fa-solid fa-circle-info"></i>
+            <span data-key="nav_about">About Us</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#history" class="nav-link" onclick="setActiveNav(this)">
+            <i class="fa-solid fa-landmark"></i>
+            <span data-key="nav_history">Aksum History</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#tours" class="nav-link" onclick="setActiveNav(this)">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span data-key="nav_tours">Axum & Tigray Tours</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#vision" class="nav-link" onclick="setActiveNav(this)">
+            <i class="fa-solid fa-eye"></i>
+            <span data-key="nav_vision">Vision & Mission</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#contact" class="nav-link" onclick="setActiveNav(this)">
+            <i class="fa-solid fa-address-book"></i>
+            <span data-key="nav_contact">Contact Us</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Social Media Links -->
+    <div class="social-links">
+      <a href="#" class="social-icon" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" class="social-icon" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
+      <a href="#" class="social-icon" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="#" class="social-icon" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="main-content">
+
+    <!-- HOME SECTION / HERO -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <div class="hero-subtitle" data-key="hero_sub">Exclusive Axum & Tigray Tours by Rahwa</div>
+        <h1 class="hero-title" data-key="hero_title">Discover the Cradle of Ancient Civilization</h1>
+        <p class="hero-desc" data-key="hero_desc">Walk among thousand-year-old obelisks, sacred arks, and cliff-carved monastery sanctuaries guided personally by expert local guide Rahwa.</p>
+        <a href="#tours" class="btn-primary">
+          <span data-key="hero_btn">Explore Packages</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- ABOUT US SECTION -->
+    <section id="about" style="background: rgba(21, 29, 42, 0.6);">
+      <div class="section-header">
+        <span class="section-tag" data-key="about_tag">Get To Know Us</span>
+        <h2 class="section-title" data-key="about_title">About Aksumite Tour Guide & Rahwa</h2>
+      </div>
+
+      <div class="about-container">
+        <div class="about-img-box">
+          <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQyhLD_MO8o7zVBLj3z6CLn3bg0CrwZBCt_gLj514Esv53jPh8COaNTxqfqBJLFL-rA5lM4b1D3Ip2ARIY" alt="Rahwa Guide Axum Obelisk">
+          <div class="about-experience-badge">
+            <h3>10+</h3>
+            <p>Years of Local<br>Expertise</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-family:'Cinzel', serif; font-size:1.8rem; color:var(--primary-gold); margin-bottom:1rem;" data-key="about_sub">Your Authentic Gateway to Tigray & Axum</h3>
+          <p style="color:var(--text-muted); line-height:1.8; margin-bottom:1.5rem;" data-key="about_desc1">
+            Founded and led by <strong>Rahwa</strong>, a native Aksumite licensed tourism specialist and historian, Aksumite Tour Guide offers world-class private and small-group expeditions across Axum and Tigray.
+          </p>
+          <p style="color:var(--text-muted); line-height:1.8; margin-bottom:2rem;" data-key="about_desc2">
+            We bridge deep scholarly historical knowledge with personalized hospitality, ensuring travelers discover hidden rock-carved sanctuaries, monolithic stelae, and sacred ancient traditions safely and meaningfully.
+          </p>
+          
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem;">
+            <div style="background:var(--card-bg); padding:1rem; border-radius:10px; border-left:3px solid var(--primary-gold);">
+              <h4 style="color:#fff; font-size:1rem; margin-bottom:0.3rem;"><i class="fa-solid fa-award" style="color:var(--primary-gold)"></i> Licensed & Certified</h4>
+              <p style="font-size:0.85rem; color:var(--text-muted);">Fully recognized local tour agency in Ethiopia.</p>
+            </div>
+            <div style="background:var(--card-bg); padding:1rem; border-radius:10px; border-left:3px solid var(--ethio-green);">
+              <h4 style="color:#fff; font-size:1rem; margin-bottom:0.3rem;"><i class="fa-solid fa-language" style="color:var(--ethio-green)"></i> Multilingual</h4>
+              <p style="font-size:0.85rem; color:var(--text-muted);">Fluent tours in English, Tigrinya, and Amharic.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AKSUM HISTORY GUIDE SECTION -->
+    <section id="history">
+      <div class="section-header">
+        <span class="section-tag" data-key="hist_tag">Ancient Heritage</span>
+        <h2 class="section-title" data-key="hist_title">Aksumite Empire & Sacred History</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQyhLD_MO8o7zVBLj3z6CLn3bg0CrwZBCt_gLj514Esv53jPh8COaNTxqfqBJLFL-rA5lM4b1D3Ip2ARIY" alt="Axum Obelisk" class="card-img">
+          <div class="card-body">
+            <h3 class="card-title" data-key="obelisk_title">The Northern Stelae Field</h3>
+            <p class="card-text" data-key="obelisk_desc">Carved from single monolithic granite blocks in the 4th century AD, these world-famous obelisks stand as monumental royal markers of the ancient Aksumite Empire.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcS2S92xAbsnJwntJQTk41wxYq7oL8nIkRbl3C5WLkn0EYHwEgqpe1EtwsqRqObvajpTf9dHmGnU8DVE6do" alt="Church of Our Lady Mary of Zion Axum" class="card-img">
+          <div class="card-body">
+            <h3 class="card-title" data-key="church_title">Church of Our Lady Mary of Zion</h3>
+            <p class="card-text" data-key="church_desc">Ethiopia's oldest and most sacred sanctuary, guarding the legendary Ark of the Covenant brought by King Menelik I, son of Queen Sheba and King Solomon.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80" alt="Dungur Palace Queen of Sheba" class="card-img">
+          <div class="card-body">
+            <h3 class="card-title" data-key="sheba_title">Dungur Palace (Queen of Sheba)</h3>
+            <p class="card-text" data-key="sheba_desc">Explore the 3,000-year-old palace ruins containing intricate stone masonry, ancient throne rooms, and royal chambers of the legendary Queen of Sheba.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXCLUSIVE TOURS SECTION -->
+    <section id="tours" style="background: rgba(21, 29, 42, 0.5);">
+      <div class="section-header">
+        <span class="section-tag" data-key="tour_tag">Tailored Expeditions</span>
+        <h2 class="section-title" data-key="tour_title">Axum & Tigray Signature Tours</h2>
+      </div>
+
+      <div class="grid-3">
+        <!-- Tour 1 -->
+        <div class="card">
+          <div class="card-body">
+            <div style="color:var(--primary-gold); font-size:0.85rem; font-weight:700; margin-bottom:0.5rem">1 DAY TOUR</div>
+            <h3 class="card-title" data-key="t1_title">Axum Sacred Landmarks Trail</h3>
+            <p class="card-text" data-key="t1_desc">Comprehensive guided trek through Stelae Park, King Ezana Inscriptions, Queen Sheba Bath, and Saint Mary of Zion sanctuary with Rahwa.</p>
+            <div style="margin-top:1.5rem; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:1.25rem; font-weight:700; color:#fff">$65 <small style="font-size:0.8rem; color:var(--text-muted)">/ person</small></span>
+              <button class="btn-primary" style="padding:0.5rem 1rem; font-size:0.85rem;" onclick="openBooking('Axum Sacred Landmarks')">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tour 2 -->
+        <div class="card">
+          <div class="card-body">
+            <div style="color:var(--primary-gold); font-size:0.85rem; font-weight:700; margin-bottom:0.5rem">3 DAYS EXPEDITION</div>
+            <h3 class="card-title" data-key="t2_title">Gheralta & Rock-Hewn Churches</h3>
+            <p class="card-text" data-key="t2_desc">Ascend the dramatic cliffside faces of Gheralta to visit Abuna Yemata Guh and Debre Tsion rock-carved sanctuaries in Tigray.</p>
+            <div style="margin-top:1.5rem; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:1.25rem; font-weight:700; color:#fff">$240 <small style="font-size:0.8rem; color:var(--text-muted)">/ person</small></span>
+              <button class="btn-primary" style="padding:0.5rem 1rem; font-size:0.85rem;" onclick="openBooking('Gheralta Rock Churches')">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tour 3 -->
+        <div class="card">
+          <div class="card-body">
+            <div style="color:var(--primary-gold); font-size:0.85rem; font-weight:700; margin-bottom:0.5rem">2 DAYS HISTORICAL</div>
+            <h3 class="card-title" data-key="t3_title">Yeha Temple & Ancient Ruins</h3>
+            <p class="card-text" data-key="t3_desc">Discover the oldest standing structure in Ethiopia - the 2,700-year-old Great Temple of Yeha and early South Arabian inscriptions.</p>
+            <div style="margin-top:1.5rem; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:1.25rem; font-weight:700; color:#fff">$140 <small style="font-size:0.8rem; color:var(--text-muted)">/ person</small></span>
+              <button class="btn-primary" style="padding:0.5rem 1rem; font-size:0.85rem;" onclick="openBooking('Yeha Temple Ruins')">Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISION & OBJECTIVES -->
+    <section id="vision">
+      <div class="vision-container">
+        <div class="vision-box">
+          <h3 data-key="vis_title"><i class="fa-solid fa-eye"></i> Our Vision</h3>
+          <p data-key="vis_desc">To be the premier, authentic gateway connecting travelers worldwide to the rich spiritual, architectural, and historical heritage of Axum and Tigray with deep respect and scholarly authority.</p>
+        </div>
+        <div class="vision-box">
+          <h3 data-key="obj_title"><i class="fa-solid fa-bullseye"></i> Key Objectives</h3>
+          <ul>
+            <li><i class="fa-solid fa-check-circle"></i> <span data-key="obj_1">Provide Rahwa and licensed multi-lingual local Aksumite guides.</span></li>
+            <li><i class="fa-solid fa-check-circle"></i> <span data-key="obj_2">Promote sustainable eco-tourism preserving Tigray's sacred heritage sites.</span></li>
+            <li><i class="fa-solid fa-check-circle"></i> <span data-key="obj_3">Ensure 100% personalized, high-safety travel arrangements for all visitors.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT US SECTION -->
+    <section id="contact" style="background: var(--primary-dark); padding-bottom: 4rem;">
+      <div class="section-header">
+        <span class="section-tag" data-key="contact_tag">Start Your Journey</span>
+        <h2 class="section-title" data-key="contact_title">Contact Rahwa & Book Your Tour</h2>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:2.5rem;">
+        <div>
+          <p style="color:var(--text-muted); line-height:1.7; margin-bottom:2rem;" data-key="contact_lead">
+            Have questions about planning your trip to Axum or Tigray? Get in touch directly with lead guide Rahwa for customized itineraries, pricing, and travel safety updates.
+          </p>
+          <div style="display:flex; flex-direction:column; gap:1.25rem; color:var(--text-light);">
+            <div style="display:flex; align-items:center; gap:1rem;"><i class="fa-solid fa-user-check" style="color:var(--primary-gold); font-size:1.2rem; width:25px;"></i> <span>Lead Tour Guide: <strong>Rahwa</strong></span></div>
+            <div style="display:flex; align-items:center; gap:1rem;"><i class="fa-solid fa-location-dot" style="color:var(--primary-gold); font-size:1.2rem; width:25px;"></i> <span>Axum City Center, Tigray, Ethiopia</span></div>
+            <div style="display:flex; align-items:center; gap:1rem;"><i class="fa-solid fa-phone" style="color:var(--primary-gold); font-size:1.2rem; width:25px;"></i> <span>+251 900 000 000</span></div>
+            <div style="display:flex; align-items:center; gap:1rem;"><i class="fa-solid fa-envelope" style="color:var(--primary-gold); font-size:1.2rem; width:25px;"></i> <span>rahwa@aksumitetourguide.com</span></div>
+          </div>
+        </div>
+
+        <form onsubmit="event.preventDefault(); alert('Thank you! Tour guide Rahwa will contact you shortly.');" style="display:flex; flex-direction:column; gap:1.2rem; background:var(--secondary-dark); padding:2rem; border-radius:16px; border:1px solid rgba(212, 175, 55, 0.2);">
+          <h3 style="font-family:'Cinzel', serif; color:var(--primary-gold); font-size:1.3rem;">Send Rahwa a Message</h3>
+          <input type="text" placeholder="Your Name" required style="padding:0.8rem 1rem; background:var(--primary-dark); border:1px solid rgba(255,255,255,0.1); border-radius:8px; color:#fff; outline:none;">
+          <input type="email" placeholder="Your Email Address" required style="padding:0.8rem 1rem; background:var(--primary-dark); border:1px solid rgba(255,255,255,0.1); border-radius:8px; color:#fff; outline:none;">
+          <textarea rows="4" placeholder="Mention travel dates, group size, or destinations (e.g., Gheralta, Axum Obelisks)..." required style="padding:0.8rem 1rem; background:var(--primary-dark); border:1px solid rgba(255,255,255,0.1); border-radius:8px; color:#fff; outline:none;"></textarea>
+          <button type="submit" class="btn-primary" style="justify-content:center;">Send Inquiry</button>
+        </form>
+      </div>
+
+      <div style="text-align:center; color:var(--text-muted); font-size:0.85rem; margin-top:4rem; border-top:1px solid rgba(255,255,255,0.05); padding-top:1.5rem;">
+        &copy; 2026 Aksumite Tour Guide | Guided by Rahwa. All rights reserved.
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INTERACTIVE CHATBOT WIDGET -->
+  <button class="chat-widget-btn" onclick="toggleChat()">
+    <i class="fa-solid fa-comments"></i>
+  </button>
+
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-title">
+        <i class="fa-solid fa-user-astronaut"></i>
+        <span>Rahwa's Assistant</span>
+      </div>
+      <button class="close-chat" onclick="toggleChat()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot" id="botWelcome">
+        Selam! I am Rahwa's virtual guide assistant. Ask me anything about Axum obelisks, Tigray rock churches, or booking a tour with Rahwa!
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" class="chat-input" placeholder="Ask Rahwa a question..." onkeydown="if(event.key==='Enter') sendMessage()">
+      <button class="send-btn" onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT FOR TOGGLES, MULTILINGUAL & CHATBOT -->
+  <script>
+    // Set Active Navigation Link (Ethio Telecom Hover Style)
+    function setActiveNav(element) {
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+      element.classList.add('active');
+      closeSidebarOnMobile();
+    }
+
+    // Toggle Sidebar Mobile Menu
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const icon = document.getElementById('menuIcon');
+      sidebar.classList.toggle('open');
+      
+      if (sidebar.classList.contains('open')) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-xmark');
+      } else {
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+      }
+    }
+
+    function closeSidebarOnMobile() {
+      if (window.innerWidth <= 992) {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('menuIcon').className = 'fa-solid fa-bars';
+      }
+    }
+
+    // Toggle Custom Language Dropdown
+    function toggleLangDropdown() {
+      document.getElementById('langDropdownMenu').classList.toggle('show');
+    }
+
+    window.addEventListener('click', function(e) {
+      if (!e.target.closest('.lang-dropdown-wrapper')) {
+        document.getElementById('langDropdownMenu').classList.remove('show');
+      }
+    });
+
+    // Dictionary for Multilingual Toggle
+    const translations = {
+      en: {
+        guide_title: "Lead Certified Axum Guide",
+        nav_home: "Home",
+        nav_about: "About Us",
+        nav_history: "Aksum History",
+        nav_tours: "Axum & Tigray Tours",
+        nav_vision: "Vision & Mission",
+        nav_contact: "Contact Us",
+        hero_sub: "Exclusive Axum & Tigray Tours by Rahwa",
+        hero_title: "Discover the Cradle of Ancient Civilization",
+        hero_desc: "Walk among thousand-year-old obelisks, sacred arks, and cliff-carved monastery sanctuaries guided personally by expert local guide Rahwa.",
+        hero_btn: "Explore Packages",
+        about_tag: "Get To Know Us",
+        about_title: "About Aksumite Tour Guide & Rahwa",
+        about_sub: "Your Authentic Gateway to Tigray & Axum",
+        about_desc1: "Founded and led by Rahwa, a native Aksumite licensed tourism specialist and historian, Aksumite Tour Guide offers world-class private and small-group expeditions across Axum and Tigray.",
+        about_desc2: "We bridge deep scholarly historical knowledge with personalized hospitality, ensuring travelers discover hidden rock-carved sanctuaries, monolithic stelae, and sacred ancient traditions safely and meaningfully.",
+        hist_tag: "Ancient Heritage",
+        hist_title: "Aksumite Empire & Sacred History",
+        obelisk_title: "The Northern Stelae Field",
+        obelisk_desc: "Carved from single monolithic granite blocks in the 4th century AD, these world-famous obelisks stand as monumental royal markers of the ancient Aksumite Empire.",
+        church_title: "Church of Our Lady Mary of Zion",
+        church_desc: "Ethiopia's oldest and most sacred sanctuary, guarding the legendary Ark of the Covenant brought by King Menelik I, son of Queen Sheba and King Solomon.",
+        sheba_title: "Dungur Palace (Queen of Sheba)",
+        sheba_desc: "Explore the 3,000-year-old palace ruins containing intricate stone masonry, ancient throne rooms, and royal chambers of the legendary Queen of Sheba.",
+        tour_tag: "Tailored Expeditions",
+        tour_title: "Axum & Tigray Signature Tours",
+        t1_title: "Axum Sacred Landmarks Trail",
+        t1_desc: "Comprehensive guided trek through Stelae Park, King Ezana Inscriptions, Queen Sheba Bath, and Saint Mary of Zion sanctuary with Rahwa.",
+        t2_title: "Gheralta & Rock-Hewn Churches",
+        t2_desc: "Ascend the dramatic cliffside faces of Gheralta to visit Abuna Yemata Guh and Debre Tsion rock-carved sanctuaries in Tigray.",
+        t3_title: "Yeha Temple & Ancient Ruins",
+        t3_desc: "Discover the oldest standing structure in Ethiopia - the 2,700-year-old Great Temple of Yeha and early South Arabian inscriptions.",
+        vis_title: "Our Vision",
+        vis_desc: "To be the premier, authentic gateway connecting travelers worldwide to the rich spiritual, architectural, and historical heritage of Axum and Tigray with deep respect and scholarly authority.",
+        obj_title: "Key Objectives",
+        obj_1: "Provide Rahwa and licensed multi-lingual local Aksumite guides.",
+        obj_2: "Promote sustainable eco-tourism preserving Tigray's sacred heritage sites.",
+        obj_3: "Ensure 100% personalized, high-safety travel arrangements for all visitors.",
+        contact_tag: "Start Your Journey",
+        contact_title: "Contact Rahwa & Book Your Tour",
+        contact_lead: "Have questions about planning your trip to Axum or Tigray? Get in touch directly with lead guide Rahwa for customized itineraries, pricing, and travel safety updates.",
+        bot_welcome: "Selam! I am Rahwa's virtual guide assistant. Ask me anything about Axum obelisks, Tigray rock churches, or booking a tour with Rahwa!"
+      },
+      ti: {
+        guide_title: "ቀንዲ መራሒት ጉዕዞ አክሱም",
+        nav_home: "መእተዊ",
+        nav_about: "ብዛዕባና",
+        nav_history: "ታሪክ አክሱም",
+        nav_tours: "ጉዕዞታት አክሱምን ትግራይን",
+        nav_vision: "ራእይን ዕላማን",
+        nav_contact: "ተወከሱና",
+        hero_sub: "ፍሉይ ናይ አክሱምን ትግራይን ጉዕዞ ብራሕዋ",
+        hero_title: "መበቆል ጥንታዊ ፅልዋ ስልጣነ ይረኽቡ",
+        hero_desc: "ብናይ አክሱም መራሒት ጉዕዞ ራሕዋ ተመሪሕኩም፡ ናይ ሽሕ ዓመት ሓወልትታት፣ ታቦተ ፅዮንን አብ ገደል ዝተወቀሩ ገዳማትን ይጎብኙ።",
+        hero_btn: "ፓኬጃት ይመርፁ",
+        about_tag: "ብዛዕባና ይፍለጡ",
+        about_title: "ብዛዕባ አክሱማዊ መራሒ ጉዕዞን ራሕዋን",
+        about_sub: "ናብ ትግራይን አክሱምን መእተዊ መስኮትኩም",
+        about_desc1: "ብራሕዋ ዝተመስረተን ዝመራሕን አክሱማዊ መራሒ ጉዕዞ፡ ንኹሎም ተጓዓዝቲ ብብቑዓትን ፍሉጣት መራሕትን ኣገልግሎት የቅርብ።",
+        about_desc2: "ንጥንታዊ ታሪክን ሃይማኖታዊ ቅርሳትን አክሱምን ትግራይን ብዝሓለወ መገዲ ብደስታ ነተኣናግድ።",
+        hist_tag: "ጥንታዊ ቅርሲ",
+        hist_title: "መንግስቲ አክሱምን ቅዱስ ታሪክን",
+        obelisk_title: "ተከላ ሓወልቲ አክሱም",
+        obelisk_desc: "አብ 4ይን ክፍለ ዘመን ካብ ሓደ እምኒ ዝተወቀሩ ዓበይቲ ሓወልትታት አክሱም ንንግስነትን ስልጣነን አክሱም ዘርእዩ እዮም።",
+        church_title: "ቤተክርስቲያን እመቤታችን ማርያም ፅዮን",
+        church_desc: "ታቦተ ፅዮን ዘለዋ አብ ኢትዮጵያ እታ ዝዓበየትን ዝተቀደሰትን ጥንታዊት ቤተክርስቲያን እያ።",
+        sheba_title: "ቤተ መንግስቲ ንግስቲ ሳባ (ዱንጉር)",
+        sheba_desc: "ቅድሚ 3000 ዓመት ዝነበረ ናይ ንግስቲ ሳባ ቤተ መንግስትን ፍርስራሳትን ይጎብኙ።",
+        tour_tag: "ዝተዳለዉ ጉዕዞታት",
+        tour_title: "ፍሉያት ጉዕዞታት አክሱምን ትግራይን",
+        t1_title: "ጉዕዞ ቅዱሳት ቦታታት አክሱም",
+        t1_desc: "ሓወልትታት፣ ፅሑፍ ሓወልቲ ዔዛና፣ ማያት ንግስቲ ሳባን ማርያም ፅዮንን ምስ ራሕዋ ዝግበር ጉዕዞ።",
+        t2_title: "ገደላት ጌራልታን አብያተ ክርስቲያናትን",
+        t2_desc: "አብ ጌራልታ ዝርከቡ ብሉጻት አብ ገደል ዝተወቀሩ አብያተ ክርስቲያናት ከም አቡነ የማታ ምብጻሕ።",
+        t3_title: "ቤተ መቅደስ ይሓ",
+        t3_desc: "አብ ኢትዮጵያ እቲ ዝዓበየ ጥንታዊ ህንጻ ዝኾነ ቅድሚ 2700 ዓመት ዝተሃነጸ ይሓ ይጎብኙ።",
+        vis_title: "ራእይና",
+        vis_desc: "ንመላእ ዓለም ዘለዉ ተጓዓዝቲ ምስ ጥንታዊ ታሪክን ቅርሲ አክሱምን ትግራይን ብብቕዓትን ብኽብርን ምእሳር።",
+        obj_title: "ቀንዲ ዕላማታት",
+        obj_1: "ብራሕዋን ብናይ አክሱም ብቑዓትን መራሕቲ ጉዕዞ ምግልጋል።",
+        obj_2: "ቅርስታት ትግራይ ብዝሓለወ መገዲ ቱሪዝም ምምህያሽ።",
+        obj_3: "ንኹሎም ኣጋይሽ ምሉእ ድሕንነትን ጽቡቕ ኣገልግሎትን ምራጋገፅ።",
+        contact_tag: "ጉዕዞኹም ይጀምሩ",
+        contact_title: "ምስ መራሒት ጉዕዞ ራሕዋ ይመዝገቡ",
+        contact_lead: "ብዛዕባ አክሱም ወይ ትግራይ ሕቶ ኣለዎም? ንራሕዋ ብቴሌግራም፣ ዋትስኣፕ ወይ ኢሜይል የဆက်ኙና።",
+        bot_welcome: "ሰላም! ኣነ ናይ ራሕዋ ረዳኢት እየ። ብዛዕባ ሓወልቲ አክሱም ወይ ምስ ራሕዋ ዝግበር ጉዕዞ ሕተቱኒ!"
+      },
+      am: {
+        guide_title: "ዋና የአክሱም የጉዞ መሪ",
+        nav_home: "መነሻ",
+        nav_about: "ስለ እኛ",
+        nav_history: "የአክሱም ታሪክ",
+        nav_tours: "የአክሱምና ትግራይ ጉዞዎች",
+        nav_vision: "ራእይና ዓላማ",
+        nav_contact: "ያግኙን",
+        hero_sub: "በራሕዋ የሚመሩ ልዩ የአክሱምና ትግራይ ጉዞዎች",
+        hero_title: "የጥንታዊ ስልጣኔ መገኛን ይጎብኙ",
+        hero_desc: "በአክሱሟ የነባር ታሪክ አዋቂ የጉዞ መሪ ራሕዋ እየተመሩ የሺህ ዓመታት ሀውልቶችን፣ ታቦተ ጽዮንን እና ገዳማትን ይጎብኙ።",
+        hero_btn: "የጉዞ አማራጮች",
+        about_tag: "ስለ እኛ ይወቁ",
+        about_title: "ስለ አክሱማዊ የጉዞ መሪ እና ራሕዋ",
+        about_sub: "ወደ ትግራይ እና አክሱም የሚወስደው ታማኝ መሪያችሁ",
+        about_desc1: "በራሕዋ የተመሰረተውና የሚመራው ተቋማችን ለጎብኚዎች ከፍተኛ ጥራት ያለው የታሪክና የባህል ጉዞ አገልግሎት ይሰጣል።",
+        about_desc2: "የአክሱም እና የትግራይን ጥንታዊ ቅርሶች እና ገዳማት በጥንቃቄ እና በደስታ እናስጎበኛለን።",
+        hist_tag: "ጥንታዊ ቅርሳችን",
+        hist_title: "የአክሱም ንጉሠ ነገሥት እና ቅዱስ ታሪክ",
+        obelisk_title: "የአክሱም ሐውልቶች",
+        obelisk_desc: "በ4ኛው ክፍለ ዘመን ከአንድ ድንጋይ የተወቀሩት ታዋቂዎቹ የአክሱም ሐውልቶች የጥንታዊ አክሱም ስልጣኔ መገለጫ ናቸው።",
+        church_title: "ርዕሰ አድባራት ጽዮን ማርያም",
+        church_desc: "ታቦተ ጽዮን የሚገኝባት በኢትዮጵያ የመጀመሪያዋ እና እጅግ ቅድስት ቤተክርስቲያን።",
+        sheba_title: "የንግሥት ሳባ ቤተ-መንግሥት (ዱንጉር)",
+        sheba_desc: "ከ3000 ዓመታት በፊት የነበረውን የንግሥት ሳባ ቤተ-መንግሥት ፍርስራሽ እና ጥንታዊ ግንባታ ይጎብኙ።",
+        tour_tag: "የተዘጋጁ ጉዞዎች",
+        tour_title: "የአክሱምና ትግራይ ልዩ ጉዞዎች",
+        t1_title: "የአክሱም ቅዱሳን ቦታዎች ጉዞ",
+        t1_desc: "የሐውልት ፓርክ፣ የዒዛና ጽሑፍ፣ የንግሥት ሳባ መዋኛ እና ጽዮን ማርያምን ከራሕዋ ጋር የሚያደርጉት ጉዞ።",
+        t2_title: "የጌራልታ ገደል አብያተ ክርስቲያናት",
+        t2_desc: "በጌራልታ አስደናቂ ገደሎች ላይ የተወቀሩትን አቡነ የማታ ጉህ እና ደብረ ጽዮንን የመጎብኘት ጉዞ።",
+        t3_title: "የይሐ ታላቅ ቤተ-መቅደስ",
+        t3_desc: "ከ2700 ዓመታት በፊት የተገነባውን በኢትዮጵያ ጥንታዊውን የይሐ ህንጻ እና ታሪክ ይጎብኙ።",
+        vis_title: "ራእያችን",
+        vis_desc: "ከመላው ዓለም የሚመጡ ጎብኚዎችን ከአክሱምና ትግራይ ታላቅ ታሪክ እና መንፈሳዊ ቅርሶች ጋር በታማኝነት ማገናኘት።",
+        obj_title: "ዋና ዓላማዎች",
+        obj_1: "በራሕዋ እና ብቁ የታሪክ አዋቂ የጉዞ መሪዎች ማገልገል።",
+        obj_2: "የትግራይን ቅዱሳን ቦታዎች ቅርሶች የጠበቀ ቱሪዝም ማሳደግ።",
+        obj_3: "ለእያንዳንዱ ጎብኚ ሙሉ ደህንነት እና ከፍተኛ ጥራት ያለው አገልግሎት ማረጋገጥ።",
+        contact_tag: "ጉዞዎን ይጀምሩ",
+        contact_title: "ከጉዞ መሪ ራሕዋ ጋር ይመዝገቡ",
+        contact_lead: "ስለ አክሱም ወይም ትግራይ ጉዞ ጥያቄ አለዎት? መሪ ራሕዋን በቴሌግራም፣ ዋትስአፕ ወይም ኢሜይል ያግኙ።",
+        bot_welcome: "ሰላም! እኔ የራሕዋ የጉዞ ረዳት ነኝ። ስለ አክሱም ሐውልቶች ወይም ከራሕዋ ጋር ስለሚደረጉ ጉዞዎች ይጠይቁኝ!"
+      }
+    };
+
+    let currentLang = 'en';
+
+    function selectLanguage(lang, labelHTML) {
+      currentLang = lang;
+      document.getElementById('currentLangText').innerHTML = labelHTML;
+      
+      document.querySelectorAll('.lang-option').forEach(opt => opt.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      
+      document.getElementById('langDropdownMenu').classList.remove('show');
+
+      document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.getAttribute('data-key');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      document.getElementById('botWelcome').textContent = translations[lang].bot_welcome;
+    }
+
+    // Chatbot Functionality
+    function toggleChat() {
+      const chatWin = document.getElementById('chatWindow');
+      chatWin.classList.toggle('open');
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const container = document.getElementById('chatMessages');
+
+      const userMsg = document.createElement('div');
+      userMsg.className = 'message user';
+      userMsg.textContent = text;
+      container.appendChild(userMsg);
+
+      input.value = '';
+      container.scrollTop = container.scrollHeight;
+
+      setTimeout(() => {
+        const botMsg = document.createElement('div');
+        botMsg.className = 'message bot';
+        
+        const lower = text.toLowerCase();
+        if (lower.includes('price') || lower.includes('cost') || lower.includes('ክፍያ') || lower.includes('ዋጋ')) {
+          botMsg.textContent = currentLang === 'ti' ? "ናይ 1 መዓልቲ ናይ ራሕዋ ጉዕዞ $65 እዩ። ናይ ጌራልታ $240 እዩ።" : 
+                               (currentLang === 'am' ? "የ1 ቀን የራሕዋ ጉዞ $65 ነው። የጌራልታ ጉዞ $240 ነው።" : 
+                               "Rahwa's 1-day Axum city tour starts at $65/person, and 3-day Gheralta trekking is $240/person.");
+        } else if (lower.includes('rahwa') || lower.includes('guide') || lower.includes('ራሕዋ')) {
+          botMsg.textContent = currentLang === 'ti' ? "ራሕዋ ናይ አክሱምን ትግራይን ፍልጥትን ብቑዕትን መራሒት ጉዕዞ እያ!" : 
+                               (currentLang === 'am' ? "ራሕዋ ልምድ ያላት ተመራጭ የአክሱምና ትግራይ የጉዞ መሪያችን ናት!" : 
+                               "Rahwa is our licensed native lead guide specializing in Axum history and Tigray rock-monasteries!");
+        } else {
+          botMsg.textContent = currentLang === 'ti' ? "የቅንየት! ንራሕዋ ብቴሌግራም @RahwaAksumGuide የဆက်ኙና።" : 
+                               (currentLang === 'am' ? "እናመሰግናለን! ለበለጠ መረጃ ራሕዋን በቴሌግራም @RahwaAksumGuide ያግኙ።" : 
+                               "Thank you! Guide Rahwa will review your request and help prepare your itinerary.");
+        }
+        
+        container.appendChild(botMsg);
+        container.scrollTop = container.scrollHeight;
+      }, 700);
+    }
+
+    function openBooking(tourName) {
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
